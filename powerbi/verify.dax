@@ -1,0 +1,16 @@
+EVALUATE
+ROW (
+    "Holdout messages", [Messages],
+    "Spam messages", [Actual spam],
+    "Spam precision", [Spam precision],
+    "Spam recall", [Spam recall],
+    "Spam F1", [Spam F1],
+    "Band messages", [Band messages],
+    "False positives", [False positives],
+    "False negatives", [False negatives],
+    "False negatives with 16+ tokens", CALCULATE ([False negatives], 'Length bands'[Token length] = "16+")
+)
+
+EVALUATE
+SUMMARIZECOLUMNS (Confusion[Actual], Confusion[Predicted], "Message count", [Messages])
+ORDER BY Confusion[Actual], Confusion[Predicted]

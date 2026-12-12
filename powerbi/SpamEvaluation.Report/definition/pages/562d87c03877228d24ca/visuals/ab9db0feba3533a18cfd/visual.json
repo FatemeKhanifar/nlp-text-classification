@@ -1,0 +1,99 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "ab9db0feba3533a18cfd",
+  "position": {
+    "x": 20,
+    "y": 150,
+    "z": 5000,
+    "height": 260,
+    "width": 490,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Confusion"
+                    }
+                  },
+                  "Property": "Actual"
+                }
+              },
+              "queryRef": "Confusion.Actual",
+              "nativeQueryRef": "Actual",
+              "active": true
+            }
+          ]
+        },
+        "Columns": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Confusion"
+                    }
+                  },
+                  "Property": "Predicted"
+                }
+              },
+              "queryRef": "Confusion.Predicted",
+              "nativeQueryRef": "Predicted",
+              "active": true
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Confusion"
+                    }
+                  },
+                  "Property": "Messages"
+                }
+              },
+              "queryRef": "Confusion.Messages",
+              "nativeQueryRef": "Messages",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Confusion matrix by actual and predicted class'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

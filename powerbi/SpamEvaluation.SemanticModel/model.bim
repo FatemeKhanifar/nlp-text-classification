@@ -1,0 +1,165 @@
+{
+  "name": "SpamEvaluation",
+  "compatibilityLevel": 1567,
+  "model": {
+    "culture": "en-US",
+    "sourceQueryCulture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "tables": [
+      {
+        "name": "Confusion",
+        "columns": [
+          {
+            "name": "Actual",
+            "dataType": "string",
+            "sourceColumn": "Actual",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Predicted",
+            "dataType": "string",
+            "sourceColumn": "Predicted",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Count",
+            "dataType": "int64",
+            "sourceColumn": "Count",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Confusion",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Compressed = \"i45W8kjMVdKBkIaGRiaxOjCh4AKwGEgAwoSIG5shiUDVGBrHxgIA\",",
+                "    Records = Json.Document(Binary.Decompress(Binary.FromText(Compressed, BinaryEncoding.Base64), Compression.Deflate)),",
+                "    Raw = Table.FromRows(Records, {\"Actual\", \"Predicted\", \"Count\"}),",
+                "    Typed = Table.TransformColumnTypes(Raw, {{\"Actual\", type text}, {\"Predicted\", type text}, {\"Count\", Int64.Type}}, \"en-US\")",
+                "in Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Messages",
+            "expression": "SUM(Confusion[Count])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "True positives",
+            "expression": "CALCULATE([Messages],Confusion[Actual]=\"Spam\",Confusion[Predicted]=\"Spam\")",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Predicted spam",
+            "expression": "CALCULATE([Messages],Confusion[Predicted]=\"Spam\")",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Actual spam",
+            "expression": "CALCULATE([Messages],Confusion[Actual]=\"Spam\")",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Spam precision",
+            "expression": "DIVIDE([True positives],[Predicted spam])",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Spam recall",
+            "expression": "DIVIDE([True positives],[Actual spam])",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Spam F1",
+            "expression": "DIVIDE(2*[True positives],[Predicted spam]+[Actual spam])",
+            "formatString": "0.00%"
+          }
+        ]
+      },
+      {
+        "name": "Length bands",
+        "columns": [
+          {
+            "name": "Token length",
+            "dataType": "string",
+            "sourceColumn": "Token length",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Sample count",
+            "dataType": "int64",
+            "sourceColumn": "Sample count",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "False positive count",
+            "dataType": "int64",
+            "sourceColumn": "False positive count",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "False negative count",
+            "dataType": "int64",
+            "sourceColumn": "False negative count",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Length bands",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Compressed = \"i45WMnzUMNlUScfQ2FDHUMcgVidayQwoYggUMjMCCugYgsUMzbSVdEyNjIACRmaxsQA=\",",
+                "    Records = Json.Document(Binary.Decompress(Binary.FromText(Compressed, BinaryEncoding.Base64), Compression.Deflate)),",
+                "    Raw = Table.FromRows(Records, {\"Token length\", \"Sample count\", \"False positive count\", \"False negative count\"}),",
+                "    Typed = Table.TransformColumnTypes(Raw, {{\"Token length\", type text}, {\"Sample count\", Int64.Type}, {\"False positive count\", Int64.Type}, {\"False negative count\", Int64.Type}}, \"en-US\")",
+                "in Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Band messages",
+            "expression": "SUM('Length bands'[Sample count])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "False positives",
+            "expression": "SUM('Length bands'[False positive count])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "False negatives",
+            "expression": "SUM('Length bands'[False negative count])",
+            "formatString": "#,0"
+          }
+        ]
+      }
+    ],
+    "annotations": [
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      }
+    ]
+  }
+}

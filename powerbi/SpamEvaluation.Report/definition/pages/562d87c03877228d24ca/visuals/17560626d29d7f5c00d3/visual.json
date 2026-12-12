@@ -1,0 +1,95 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "17560626d29d7f5c00d3",
+  "position": {
+    "x": 530,
+    "y": 150,
+    "z": 6000,
+    "height": 380,
+    "width": 710,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Length bands"
+                    }
+                  },
+                  "Property": "Token length"
+                }
+              },
+              "queryRef": "Length bands.Token length",
+              "nativeQueryRef": "Token length",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Length bands"
+                    }
+                  },
+                  "Property": "False negatives"
+                }
+              },
+              "queryRef": "Length bands.False negatives",
+              "nativeQueryRef": "False negatives",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Length bands"
+                    }
+                  },
+                  "Property": "False positives"
+                }
+              },
+              "queryRef": "Length bands.False positives",
+              "nativeQueryRef": "False positives",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Misclassifications by normalized token length'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
