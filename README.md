@@ -20,9 +20,7 @@ python spam_classifier.py data/sms-spam.zip
 
 Three tests passed, including posterior parity with scikit-learn. The 1,274-message holdout contains 149 spam messages. The custom model achieved 99.12% precision, 75.84% recall, 85.93% F1 and 95.40% average precision. It produced one false positive and 36 false negatives. Twenty-six false negatives occurred in the 16+ token band. This is a fixed historical benchmark with a single split and no evidence of performance against contemporary spam.
 
-This replacement portfolio implementation began on 12 December 2026 with AI assistance. It uses public UCI data and excludes academic source material and personal documents.
-
-[Persian interview guide](INTERVIEW_GUIDE_FA.md)
+Development began on 12 December 2026 with AI assistance.
 
 ## Power BI holdout evaluation
 
