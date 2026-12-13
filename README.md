@@ -29,3 +29,5 @@ This replacement portfolio implementation began on 12 December 2026 with AI assi
 Open [SpamEvaluation.pbip](powerbi/SpamEvaluation.pbip) in standard Power BI Desktop and refresh. Added on 13 December 2026, the report embeds the benchmark's four confusion-matrix counts and three token-length bands. It shows holdout size, spam precision, recall and F1, the confusion matrix, and the error counts by length. The sample-size table provides context for the error counts. The model contains only aggregate results.
 
 [The DAX verification query](powerbi/verify.dax) matched the rerun Python benchmark for all four confusion-matrix counts, the 1,274-message holdout, all three headline scores and the reported false-positive and false-negative counts. The refreshed Desktop canvas displayed the benchmark cards and the matrix. All 14 Power BI definition files with declared schemas passed validation.
+
+Power BI Desktop screenshots are available for [Holdout evaluation](docs/screenshots/holdout-evaluation.png).
